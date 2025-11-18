@@ -1,0 +1,39 @@
+import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
+import { StyleSheet, Text, View,TextInput,Button } from 'react-native';
+
+export default function App() {
+  const[calcData, setCalcData] =  useState({num:0.0, result:null});
+  const doCalc = () =>{
+    if(isNaN(calcData.num)){
+      setCalcData({...calcData,result:'Invalid number'})
+      return;
+    }
+    const num=calcData.num;
+    const sqr=num*num;
+    setCalcData({...calcData,result:`Result of ${num} is ${sqr}`})
+  }
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Calculator App</Text>
+      <TextInput value={calcData.num} keyboardType='numeric'
+      placeholder='Enter a number'
+      onChangeText={(data) => setCalcData({...calcData, num: data})}/>
+      <StatusBar style="auto" />
+      <Button title='Find square' onPress={doCalc}></Button>
+      <Text>{calcData.result}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: 'rgba(195, 172, 24, 1)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  }, title:{
+    fontSize:22,
+    fontWeight:'bold',
+  }
+});
